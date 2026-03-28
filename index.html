@@ -3,34 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>De Oliveira Cafe — Specialist Coffee Roasters | A Taste of Portugal — Rothwell, Leeds</title>
-    <meta name="description" content="De Oliveira Cafe — specialist coffee roasters bringing a taste of Portugal to Rothwell, Leeds. Freshly baked Pastéis de Nata, artisan coffee, and authentic Portuguese breakfasts.">
-    <meta name="keywords" content="Portuguese cafe Leeds, Pastel de Nata Rothwell, artisan coffee Leeds, De Oliveira Cafe, specialist coffee roasters, Portuguese breakfast Leeds">
+    <title>De Oliveira Cafe — Specialist Coffee Roasters | A Taste of Portugal — Butcher Lane, Leeds</title>
+    <meta name="description" content="De Oliveira Cafe — specialist coffee roasters and authentic Portuguese cafe. Freshly baked Pastéis de Nata, artisan coffee, and Portuguese breakfasts. Now open 7 days a week on Butcher Lane, Leeds.">
+    <meta name="keywords" content="Portuguese cafe Leeds, Pastel de Nata Leeds, artisan coffee Leeds, De Oliveira Cafe, specialist coffee roasters, Portuguese breakfast Leeds, Butcher Lane cafe">
+    <link rel="canonical" href="https://deoliveiracafe.co.uk">
 
     <!-- Open Graph -->
     <meta property="og:title" content="De Oliveira Cafe — A Taste of Portugal">
-    <meta property="og:description" content="Specialist coffee roasters. Freshly baked Pastéis de Nata, artisan coffee, and authentic Portuguese breakfasts in Rothwell, Leeds.">
+    <meta property="og:description" content="Specialist coffee roasters. Freshly baked Pastéis de Nata, artisan coffee, and authentic Portuguese breakfasts. Now open 7 days a week on Butcher Lane, Leeds.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://deoliveiracafe.co.uk">
     <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="De Oliveira Cafe">
     <meta property="og:image" content="https://deoliveiracafe.co.uk/hero-banner.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="De Oliveira Cafe — A Taste of Portugal">
+    <meta name="twitter:description" content="Specialist coffee roasters. Freshly baked Pastéis de Nata, artisan coffee, and Portuguese breakfasts. Open 7 days a week on Butcher Lane, Leeds.">
+    <meta name="twitter:image" content="https://deoliveiracafe.co.uk/hero-banner.jpg">
 
     <!-- Favicon — coffee cup in brand green -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NPM3R041DV"></script>
+    <!-- Google Analytics — loaded only after consent -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-NPM3R041DV');
+        function loadGA() {
+            if (document.querySelector('script[src*="googletagmanager"]')) return;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NPM3R041DV';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-NPM3R041DV');
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('doc_cookie_consent', 'accepted');
+            loadGA();
+            hideBanner();
+        }
+
+        function declineCookies() {
+            localStorage.setItem('doc_cookie_consent', 'declined');
+            hideBanner();
+        }
+
+        function hideBanner() {
+            var banner = document.getElementById('cookie-banner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // Check stored consent on load
+        document.addEventListener('DOMContentLoaded', function() {
+            var consent = localStorage.getItem('doc_cookie_consent');
+            if (consent === 'accepted') {
+                loadGA();
+                hideBanner();
+            } else if (consent === 'declined') {
+                hideBanner();
+            }
+        });
     </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "De Oliveira Cafe",
+        "description": "Authentic Portuguese cafe and specialist coffee roasters serving freshly baked Pastéis de Nata, artisan coffee, and Portuguese breakfasts.",
+        "url": "https://deoliveiracafe.co.uk",
+        "telephone": "+441135483698",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Butcher Lane",
+            "addressLocality": "Leeds",
+            "addressRegion": "West Yorkshire",
+            "addressCountry": "GB"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "09:30",
+            "closes": "15:00"
+        },
+        "servesCuisine": "Portuguese",
+        "priceRange": "£",
+        "sameAs": [
+            "https://www.instagram.com/deoliveiracafe/",
+            "https://www.facebook.com/p/De-Oliveira-Cafe-61566973303237/"
+        ]
+    }
+    </script>
 
     <style>
         :root {
@@ -39,6 +112,7 @@
             --brand-green-light: rgba(45, 95, 74, 0.08);
             --terracotta: #C65D2C;
             --nata-gold: #D4A76A;
+            --nata-gold-dark: #A07840;
             --espresso: #2C1810;
             --cream: #F5EDE0;
             --warm-white: #FEFCF9;
@@ -70,6 +144,26 @@
             overflow-x: hidden;
         }
 
+        /* Skip to content */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-green);
+            color: var(--cream);
+            padding: 0.5rem 1rem;
+            border-radius: 0 0 4px 4px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            z-index: 200;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
         /* Decorative azulejo-inspired border at top */
         body::before {
             content: '';
@@ -93,6 +187,24 @@
             width: 100%;
             padding: 2.5rem 1.5rem;
             text-align: center;
+        }
+
+        /* Now Open announcement */
+        .announcement {
+            background: var(--brand-green);
+            color: var(--cream);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .announcement strong {
+            display: block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
         }
 
         /* Logo area */
@@ -132,7 +244,7 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
             font-size: 1rem;
-            color: var(--nata-gold);
+            color: var(--nata-gold-dark);
         }
 
         /* Divider — tile-inspired pattern */
@@ -237,7 +349,7 @@
             transform: translateY(-2px);
         }
 
-        .info-card h3 {
+        .info-card h2 {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 0.85rem;
             font-weight: 600;
@@ -253,7 +365,7 @@
             line-height: 1.5;
         }
 
-        .info-card .hours-day {
+        .info-card .hours-detail {
             font-weight: 500;
         }
 
@@ -313,6 +425,11 @@
             background: var(--brand-green-light);
         }
 
+        .social-link:focus-visible {
+            outline: 2px solid var(--brand-green);
+            outline-offset: 2px;
+        }
+
         .social-link svg {
             width: 16px;
             height: 16px;
@@ -333,7 +450,7 @@
 
         .review-source {
             font-size: 0.75rem;
-            color: var(--nata-gold);
+            color: var(--nata-gold-dark);
             margin-bottom: 2rem;
         }
 
@@ -367,17 +484,79 @@
         }
 
         /* Footer */
-        .footer {
+        footer {
             font-size: 0.75rem;
             color: var(--text-light);
-            opacity: 0.6;
             padding-top: 1rem;
             border-top: 1px solid rgba(45, 95, 74, 0.1);
         }
 
-        .footer a {
+        footer a {
             color: var(--text-light);
-            text-decoration: none;
+            text-decoration: underline;
+        }
+
+        footer a:hover {
+            color: var(--brand-green);
+        }
+
+        footer a:focus-visible {
+            outline: 2px solid var(--brand-green);
+            outline-offset: 2px;
+        }
+
+        /* Cookie banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--espresso);
+            color: var(--cream);
+            padding: 1rem 1.5rem;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .cookie-banner p {
+            margin: 0;
+            max-width: 500px;
+        }
+
+        .cookie-banner a {
+            color: var(--nata-gold);
+        }
+
+        .cookie-btn {
+            border: none;
+            padding: 0.45rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cookie-btn-accept {
+            background: var(--brand-green);
+            color: var(--cream);
+        }
+
+        .cookie-btn-decline {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(245, 237, 224, 0.4);
+        }
+
+        .cookie-btn:focus-visible {
+            outline: 2px solid var(--nata-gold);
+            outline-offset: 2px;
         }
 
         /* Responsive */
@@ -406,6 +585,11 @@
             .logo-area img {
                 width: 110px;
                 height: 110px;
+            }
+
+            .cookie-banner {
+                flex-direction: column;
+                text-align: center;
             }
         }
 
@@ -439,97 +623,114 @@
         .container > *:nth-child(12) { animation-delay: 0.65s; }
         .container > *:nth-child(13) { animation-delay: 0.7s; }
         .container > *:nth-child(14) { animation-delay: 0.75s; }
+        .container > *:nth-child(15) { animation-delay: 0.8s; }
+        .container > *:nth-child(16) { animation-delay: 0.85s; }
     </style>
 </head>
 <body>
 
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
     <div class="container">
 
-        <!-- Logo -->
-        <div class="logo-area">
-            <img src="coffee-bag.jpg" alt="De Oliveira Cafe — Specialist Coffee Roasters logo on Arrentela Blend coffee bag">
-        </div>
+        <header>
+            <!-- Logo -->
+            <div class="logo-area">
+                <img src="coffee-bag.jpg" alt="De Oliveira Cafe — Specialist Coffee Roasters logo on Arrentela Blend coffee bag" width="140" height="140">
+            </div>
 
-        <!-- Cafe name -->
-        <h1 class="cafe-name">De Oliveira Cafe</h1>
-        <p class="cafe-subtitle">Specialist Coffee Roasters</p>
-        <p class="cafe-tagline">A Taste of Portugal</p>
+            <!-- Cafe name -->
+            <h1 class="cafe-name">De Oliveira Cafe</h1>
+            <p class="cafe-subtitle">Specialist Coffee Roasters</p>
+            <p class="cafe-tagline">A Taste of Portugal</p>
+        </header>
+
+        <!-- Now Open announcement -->
+        <div class="announcement" role="status">
+            <strong>We've moved to Butcher Lane!</strong>
+            Our brand new cafe is now open 7 days a week. Come and see us.
+        </div>
 
         <!-- Divider -->
-        <div class="divider">
+        <div class="divider" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
         </div>
 
-        <!-- Description -->
-        <p class="description">
-            Authentic Portuguese cafe bringing freshly baked Pastéis de Nata,
-            artisan coffee, and traditional Portuguese breakfasts to Rothwell, Leeds.
-        </p>
+        <main id="main-content">
 
-        <!-- Coming soon -->
-        <div class="coming-soon">Our website is coming soon</div>
+            <!-- Description -->
+            <p class="description">
+                Authentic Portuguese cafe and specialist coffee roasters. Freshly baked
+                Pastéis de Nata, artisan coffee, and traditional Portuguese breakfasts
+                — now open every day on Butcher Lane, Leeds.
+            </p>
 
-        <!-- Interior photo -->
-        <div class="interior-image">
-            <img src="interior.jpg" alt="De Oliveira Cafe interior — azulejo tiles, teal walls, neon Cafe Portugal sign, bar seating">
-            <div class="interior-caption">Step inside our little corner of Portugal</div>
-        </div>
+            <!-- Coming soon -->
+            <div class="coming-soon">Full website coming soon</div>
 
-        <!-- Info cards -->
-        <div class="info-cards">
-            <div class="info-card">
-                <h3>Open Weekends</h3>
-                <p>
-                    <span class="hours-day">Saturday</span> 9:30am – 3pm<br>
-                    <span class="hours-day">Sunday</span> 9am – 3pm
-                </p>
+            <!-- Interior photo -->
+            <div class="interior-image">
+                <img src="interior.jpg" alt="De Oliveira Cafe interior — azulejo tiles, teal walls, neon Cafe Portugal sign, bar seating" width="620" height="220" loading="lazy">
+                <div class="interior-caption">Step inside our little corner of Portugal</div>
             </div>
-            <div class="info-card">
-                <h3>Find Us</h3>
-                <p>
-                    Rear of 19 Marsh Street<br>
-                    Rothwell, Leeds<br>
-                    <span class="highlight">LS26 0AG</span>
-                </p>
+
+            <!-- Info cards -->
+            <section class="info-cards" aria-label="Cafe information">
+                <div class="info-card">
+                    <h2>Open 7 Days</h2>
+                    <p>
+                        <span class="hours-detail">Daily from 9:30am</span><br>
+                        Open every day of the week
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h2>Find Us</h2>
+                    <p>
+                        Butcher Lane<br>
+                        Leeds<br>
+                        <span class="highlight">Call: 0113 548 3698</span>
+                    </p>
+                </div>
+                <div class="info-card full-width">
+                    <h2>What We're Known For</h2>
+                    <p>
+                        Pastéis de Nata (classic &amp; flavoured) · Portuguese breakfasts · Artisan coffee · Handcrafted ceramics · Vegan menu
+                    </p>
+                </div>
+            </section>
+
+            <!-- Award -->
+            <div class="award">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Small Business Awards UK 2025 Finalist — Best Cafe
             </div>
-            <div class="info-card full-width">
-                <h3>What We're Known For</h3>
-                <p>
-                    Pastéis de Nata (classic & flavoured) · Portuguese breakfasts · Artisan coffee · Handcrafted ceramics · Vegan menu
-                </p>
-            </div>
-        </div>
 
-        <!-- Award -->
-        <div class="award">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            UK Best Cafe Awards Finalist 2025
-        </div>
+            <!-- Social links -->
+            <nav class="social-links" aria-label="Social media">
+                <a href="https://www.instagram.com/deoliveiracafe/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                </a>
+                <a href="https://www.facebook.com/p/De-Oliveira-Cafe-61566973303237/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    Facebook
+                </a>
+                <a href="https://www.tripadvisor.co.uk/Restaurant_Review-g186411-d32709987-Reviews-De_Oliveira_Cafe_Rothwell-Leeds_West_Yorkshire_England.html" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    TripAdvisor
+                </a>
+            </nav>
 
-        <!-- Social links -->
-        <div class="social-links">
-            <a href="https://www.instagram.com/deoliveiracafe/" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                Instagram
-            </a>
-            <a href="https://www.facebook.com/p/De-Oliveira-Cafe-61566973303237/" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                Facebook
-            </a>
-            <a href="https://www.tripadvisor.co.uk/Restaurant_Review-g186411-d32709987-Reviews-De_Oliveira_Cafe_Rothwell-Leeds_West_Yorkshire_England.html" target="_blank" rel="noopener noreferrer" class="social-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                TripAdvisor
-            </a>
-        </div>
+            <!-- Review quote -->
+            <p class="review-quote">You are made to feel like an old family friend</p>
+            <p class="review-source">— TripAdvisor Review</p>
 
-        <!-- Review quote -->
-        <p class="review-quote">You are made to feel like an old family friend</p>
-        <p class="review-source">— TripAdvisor Review</p>
+        </main>
 
         <!-- Tile pattern decoration -->
-        <div class="tile-border">
+        <div class="tile-border" aria-hidden="true">
             <div class="tile"></div>
             <div class="tile"></div>
             <div class="tile"></div>
@@ -540,10 +741,18 @@
         </div>
 
         <!-- Footer -->
-        <div class="footer">
+        <footer>
             <p>&copy; 2026 De Oliveira Cafe Ltd · Company No. 16134772</p>
-        </div>
+            <p>For data requests, contact <a href="mailto:hello@deoliveiracafe.co.uk">hello@deoliveiracafe.co.uk</a></p>
+        </footer>
 
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent">
+        <p>We use cookies to understand how visitors find us. No personal data is shared with third parties. <a href="https://ico.org.uk/your-data-matters/" target="_blank" rel="noopener noreferrer">Your rights</a></p>
+        <button class="cookie-btn cookie-btn-accept" onclick="acceptCookies()">Accept</button>
+        <button class="cookie-btn cookie-btn-decline" onclick="declineCookies()">Decline</button>
     </div>
 
 </body>
